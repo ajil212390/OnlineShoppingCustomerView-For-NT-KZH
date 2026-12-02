@@ -2678,6 +2678,29 @@ a {
   .ecom-step-input {
     font-size: 12.5px;
   }
+  .order-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .order-card-footer .ecom-price-block {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .order-card-footer .order-actions-bar {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+  .order-card-footer .order-btn-yellow {
+    flex: 1;
+    justify-content: center;
+  }
+  .order-card-footer .order-btn-trash {
+    flex-shrink: 0;
+  }
   .order-tile-media {
     height: 126px;
     padding: 32px 10px 12px;

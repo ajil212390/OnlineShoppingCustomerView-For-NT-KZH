@@ -196,7 +196,7 @@ export default function OrdersPage({ orders, onEditOrder, onDeleteOrder }) {
                   </div>
 
                   <div
-                    className="ecom-card-footer"
+                    className="ecom-card-footer order-card-footer"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="ecom-price-block">
