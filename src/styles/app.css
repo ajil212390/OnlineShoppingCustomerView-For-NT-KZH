@@ -2720,12 +2720,12 @@ a {
     );
   }
   .login-stage {
-    padding: 16px 0 0;
+    padding: 16px 16px 28px;
     gap: 18px;
     justify-content: flex-start;
   }
   .login-topbar {
-    padding: 0 18px;
+    padding: 0;
   }
   .login-brand {
     font-size: 20px;
@@ -2737,12 +2737,12 @@ a {
   .login-body-grid {
     display: flex;
     flex-direction: column;
-    flex: 1;
+    flex: 0 0 auto;
     gap: 18px;
     margin: 0;
   }
   .login-editorial {
-    padding: 4px 18px 0;
+    padding: 0;
   }
   .login-accent-line {
     margin-bottom: 10px;
@@ -2762,20 +2762,24 @@ a {
   }
   .login-card {
     width: 100%;
-    flex: 1;
+    flex: 0 0 auto;
     margin-top: 0;
-    padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
-    border-radius: 24px 24px 0 0;
-    box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.35);
+    padding: 22px 18px;
+    border-radius: 20px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
   }
   .login-form-header {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .login-form {
     gap: 14px;
   }
   .login-title {
     font-size: 23px;
+  }
+  .login-subtitle {
+    font-size: 12px;
+    letter-spacing: -0.1px;
   }
   .btn-continue-pill {
     display: none;
