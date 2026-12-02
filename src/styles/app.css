@@ -2474,6 +2474,10 @@ a {
     padding: 0;
     border-radius: 16px;
     margin-bottom: 14px;
+    touch-action: pan-y;
+  }
+  .slider-arrow {
+    display: none;
   }
   .showcase-slide {
     padding: 0;
@@ -2495,7 +2499,9 @@ a {
     overflow-x: auto;
     gap: 10px;
     margin-bottom: 16px;
-    padding-bottom: 4px;
+    padding: 3px 2px 6px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
   .dept-strip::-webkit-scrollbar {
@@ -2503,6 +2509,7 @@ a {
   }
   .dept-card {
     flex: 0 0 185px;
+    scroll-snap-align: start;
   }
   .showcase-title {
     font-size: 20px;

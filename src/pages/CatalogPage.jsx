@@ -31,6 +31,7 @@ export default function CatalogPage({
   const [sortBy, setSortBy] = useState('featured');
   const [slideIndex, setSlideIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [touchStartX, setTouchStartX] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -122,6 +123,19 @@ export default function CatalogPage({
           className="showcase-slider"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
+          onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            if (touchStartX === null) return;
+            const diff = touchStartX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 40) {
+              setSlideIndex((prev) =>
+                diff > 0
+                  ? (prev + 1) % HERO_SLIDES.length
+                  : (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length,
+              );
+            }
+            setTouchStartX(null);
+          }}
         >
           <div
             className="showcase-track"
