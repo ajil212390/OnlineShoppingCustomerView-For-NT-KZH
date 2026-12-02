@@ -2684,8 +2684,12 @@ a {
     );
   }
   .login-stage {
-    padding: 16px 16px 20px;
-    gap: 16px;
+    padding: 16px 0 0;
+    gap: 18px;
+    justify-content: flex-start;
+  }
+  .login-topbar {
+    padding: 0 18px;
   }
   .login-brand {
     font-size: 20px;
@@ -2697,8 +2701,12 @@ a {
   .login-body-grid {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    margin: auto 0 0;
+    flex: 1;
+    gap: 18px;
+    margin: 0;
+  }
+  .login-editorial {
+    padding: 4px 18px 0;
   }
   .login-accent-line {
     margin-bottom: 10px;
@@ -2717,9 +2725,11 @@ a {
     display: none;
   }
   .login-card {
-    padding: 24px 20px;
-    border-radius: 20px;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    margin-top: auto;
+    padding: 26px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.35);
   }
   .login-form-header {
     margin-bottom: 18px;
