@@ -377,33 +377,13 @@ function EditableRow({
   last = false,
 }) {
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 16,
-        padding: '13px 0',
-        borderBottom: last ? 'none' : '1px solid #f1f5f9',
-        flexWrap: 'wrap',
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 10,
-          minWidth: 160,
-          color: '#64748b',
-          fontSize: 13,
-          fontWeight: 600,
-        }}
-      >
+    <div className={`profile-detail-row${last ? ' last' : ''}`}>
+      <div className="profile-detail-label">
         <Icon size={16} color="#64748b" strokeWidth={2} />
         <span>{label}</span>
       </div>
 
-      <div style={{ flex: 1, minWidth: 200, textAlign: 'right' }}>
+      <div className="profile-detail-value">
         {isEditing ? (
           <input
             type={type}
@@ -414,16 +394,7 @@ function EditableRow({
             required
           />
         ) : (
-          <div
-            style={{
-              fontSize: 13.5,
-              fontWeight: 700,
-              color: '#09090b',
-              wordBreak: 'break-word',
-            }}
-          >
-            {value}
-          </div>
+          <div className="profile-detail-text">{value}</div>
         )}
       </div>
     </div>
