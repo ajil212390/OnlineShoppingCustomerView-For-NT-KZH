@@ -2397,6 +2397,33 @@ a {
   .detail-title-modern {
     font-size: 22px;
   }
+  .detail-actions-modern {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+  .detail-actions-modern .ecom-add-btn,
+  .detail-actions-modern .detail-cart-cta {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px;
+    font-size: 14.5px;
+    justify-content: center;
+  }
+  .detail-actions-modern .ecom-stepper {
+    width: 100%;
+    height: 46px;
+    padding: 4px;
+    grid-template-columns: 36px 1fr 36px;
+  }
+  .detail-actions-modern .ecom-step-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .detail-actions-modern .ecom-step-input {
+    font-size: 14.5px;
+  }
   .nav-actions,
   .mobile-menu-btn {
     display: none;
