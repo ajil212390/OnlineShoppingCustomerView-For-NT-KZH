@@ -51,7 +51,7 @@ export default function LoginPage({ onLogin, onGuestLogin }) {
             onClick={handleGuest}
             className="login-guest-top-btn"
           >
-            <span>Continue without Login</span>
+            <span>Just Browse</span>
             <ArrowRight size={14} />
           </button>
         </header>
