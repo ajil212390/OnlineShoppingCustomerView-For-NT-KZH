@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Eye, EyeOff, Lock, Mail } from 'lucide-react';
+import { ArrowRight, Check, Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { CUSTOMER_PROFILE } from '../data/customerData';
 
 const STORE_TAGS = [
@@ -15,6 +15,7 @@ export default function LoginPage({ onLogin, onGuestLogin }) {
   const [email, setEmail] = useState(CUSTOMER_PROFILE.email);
   const [password, setPassword] = useState('todopro123');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
@@ -146,6 +147,50 @@ export default function LoginPage({ onLogin, onGuestLogin }) {
                   </button>
                 </div>
               </div>
+
+              <label
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 9,
+                  cursor: 'pointer',
+                  userSelect: 'none',
+                  marginTop: -2,
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  style={{ display: 'none' }}
+                />
+                <span
+                  style={{
+                    width: 18,
+                    height: 18,
+                    borderRadius: 5,
+                    background: rememberMe ? '#fbbf24' : '#ffffff',
+                    border: `1.5px solid ${rememberMe ? '#f59e0b' : '#cbd5e1'}`,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  {rememberMe && (
+                    <Check size={12} color="#09090b" strokeWidth={3} />
+                  )}
+                </span>
+                <span
+                  style={{
+                    fontSize: 13,
+                    fontWeight: 700,
+                    color: '#d97706',
+                  }}
+                >
+                  Remember me
+                </span>
+              </label>
 
               <button
                 type="submit"
