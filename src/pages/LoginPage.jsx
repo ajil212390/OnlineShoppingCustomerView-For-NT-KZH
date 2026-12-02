@@ -184,8 +184,8 @@ export default function LoginPage({ onLogin, onGuestLogin }) {
                 <span
                   style={{
                     fontSize: 13,
-                    fontWeight: 700,
-                    color: '#d97706',
+                    fontWeight: 600,
+                    color: '#475569',
                   }}
                 >
                   Remember me
