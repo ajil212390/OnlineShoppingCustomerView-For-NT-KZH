@@ -153,7 +153,12 @@ export default function OrdersPage({ orders, onEditOrder, onDeleteOrder }) {
                         (p) => p.name === item.name,
                       );
                       return (
-                        <div key={idx} className="order-tile-thumb">
+                        <div
+                          key={idx}
+                          className={`order-tile-thumb${
+                            idx === 2 ? ' order-tile-thumb--desktop' : ''
+                          }`}
+                        >
                           <img
                             src={getProductImage(
                               prod?.category || 'Plastic Products',
@@ -165,7 +170,14 @@ export default function OrdersPage({ orders, onEditOrder, onDeleteOrder }) {
                       );
                     })}
                     {extraItems > 0 && (
-                      <div className="order-tile-more">+{extraItems}</div>
+                      <div className="order-tile-more order-tile-more--desktop">
+                        +{extraItems}
+                      </div>
+                    )}
+                    {lineItems.length > 2 && (
+                      <div className="order-tile-more order-tile-more--mobile">
+                        +{lineItems.length - 2}
+                      </div>
                     )}
                   </div>
                 </div>
