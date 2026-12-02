@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import ProductVisual, { getProductImage } from '../components/ProductVisual';
@@ -32,6 +32,7 @@ export default function CatalogPage({
   const [slideIndex, setSlideIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [touchStartX, setTouchStartX] = useState(null);
+  const gridRef = useRef(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -41,6 +42,38 @@ export default function CatalogPage({
     }, 4000);
     return () => clearInterval(timer);
   }, [paused]);
+
+  useEffect(() => {
+    const gridEl = gridRef.current;
+    if (!gridEl) return undefined;
+    const cards = Array.from(gridEl.querySelectorAll('.ecom-card-reveal'));
+    if (cards.length === 0) return undefined;
+
+    if (!('IntersectionObserver' in window)) {
+      cards.forEach((card) => card.classList.add('is-visible'));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' },
+    );
+
+    cards.forEach((card) => {
+      if (!card.classList.contains('is-visible')) {
+        observer.observe(card);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [category, sortBy, query]);
 
   const activeSlide = HERO_SLIDES[slideIndex] || HERO_SLIDES[0];
 
@@ -301,12 +334,12 @@ export default function CatalogPage({
           </div>
         </div>
       ) : (
-        <div className="product-grid">
+        <div className="product-grid" ref={gridRef}>
           {sorted.map((p) => {
             const qty = cart[p.name] || 0;
 
             return (
-              <div key={p.id} className="ecom-card">
+              <div key={p.id} className="ecom-card ecom-card-reveal">
                 <div
                   className="ecom-card-media"
                   onClick={() => navigate(`/product/${p.id}`)}

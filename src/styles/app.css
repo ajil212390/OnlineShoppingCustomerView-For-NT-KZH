@@ -2665,6 +2665,23 @@ a {
     padding: 0 11px;
     font-size: 12px;
   }
+  .ecom-card-reveal {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+    transition:
+      opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+    will-change: opacity, transform;
+  }
+  .ecom-card-reveal:nth-child(even) {
+    transition-delay: 65ms;
+  }
+  .ecom-card-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
   .ecom-stepper {
     width: 84px;
     height: 30px;
@@ -2856,6 +2873,14 @@ a {
   }
   .profile-sidebar-card {
     padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecom-card-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
